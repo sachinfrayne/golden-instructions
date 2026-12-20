@@ -1,0 +1,16 @@
+{
+  "name": "golden-instructions",
+  "description": "Instructions you'd otherwise keep repeating to Claude, packaged as rules, skills and guardrail hooks.",
+  "owner": {
+    "name": "sachinfrayne"
+  },
+  "plugins": [
+    {
+      "name": "secrets-without-seeing",
+      "description": "Let Claude use API keys, tokens and passwords without reading or printing them.",
+      "version": "0.1.0",
+      "source": "./entries/secrets-without-seeing",
+      "category": "security"
+    }
+  ]
+}

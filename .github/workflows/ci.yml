@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck jq
+      - name: Validate JSON
+        run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 jq empty
+      - name: Run every entry's tests
+        run: |
+          fail=0
+          for t in entries/*/tests/run.sh; do
+            echo "### $t"
+            bash "$t" || fail=1
+          done
+          exit $fail

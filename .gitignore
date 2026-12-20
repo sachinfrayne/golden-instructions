@@ -1,0 +1,6 @@
+# Real secrets never go in git. Ship .env.example with fake values instead.
+.env
+.env.*
+!.env.example
+
+__pycache__/
