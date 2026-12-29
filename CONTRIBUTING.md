@@ -5,8 +5,8 @@ A good entry is something people keep re-explaining to AI assistants, where gett
 ## Checklist
 
 - [ ] **The rule fits in about 8 lines.** If it needs more, the extra is recipe, and belongs in the skill.
-- [ ] **The rule says what to do, not only what not to do.** "Never read secrets" alone leaves Claude stuck. "Run a script that loads them" gives it a way forward.
-- [ ] **It adds something the defaults don't.** Claude Code already tells Claude some basics. An entry should be stricter, enforced, or cover a gap.
+- [ ] **The rule says what to do, not only what not to do.** "Never read secrets" alone leaves the agent stuck. "Run a script that loads them" gives it a way forward.
+- [ ] **It adds something the defaults don't.** Coding tools already tell their agents some basics. An entry should be stricter, enforced, or cover a gap.
 - [ ] **Examples are small and run.** One canonical example, in bash if the idea allows. Add another language only when it changes the risk or the technique.
 - [ ] **Examples are safe to run.** No real network calls by default (use the reserved `.invalid` domain or a local fake), no real credentials, nothing destructive.
 - [ ] **There's a test** in `tests/run.sh`, and it passes in CI.

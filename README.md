@@ -1,30 +1,35 @@
-# Golden instructions for Claude
+# Golden instructions for AI coding agents
 
-Things you'd otherwise keep re-explaining to Claude, written down once, tested, and packaged so you can drop them into any project.
+Things you'd otherwise keep re-explaining to your coding agent, written down once, tested, and packaged so you can drop them into any project.
 
 Each entry is a **golden instruction**: a short principle that should always hold, plus whatever it takes to make it stick.
 
 ## Three layers
 
-| Layer | What it is | Claude mechanism | Loaded |
+| Layer | What it is | How it ships | Loaded |
 |---|---|---|---|
-| **Rule** | The principle in a few lines | `CLAUDE.md` / `AGENTS.md` snippet (`RULE.md`) | Always |
-| **Recipe** | How to do it, with working scripts | Skill | When the task calls for it |
-| **Guardrail** | Turns the rule from a request into a limit | Hook and permission rules | Enforced by Claude Code |
+| **Rule** | The principle in a few lines | Snippet for `AGENTS.md` or `CLAUDE.md` (`RULE.md`) | Always |
+| **Recipe** | How to do it, with working scripts | Skill (`SKILL.md`) | When the task calls for it |
+| **Guardrail** | Turns the rule from a request into a limit | Hook and permission rules for Claude Code | Enforced by the tool, not the model |
 
-The rule is always-on on purpose. A skill only loads when Claude decides it's relevant, which may be after the mistake. Not every entry needs all three layers; a style rule only needs the Rule.
+The rule is always-on on purpose. A skill only loads when the agent decides it's relevant, which may be after the mistake. Not every entry needs all three layers; a style rule only needs the Rule.
 
-The rules are plain markdown, so they also work in claude.ai Projects, the API, and other coding assistants that read `AGENTS.md`.
+## Which tools it works with
+
+- **Rules** are plain markdown, so they work in any tool that reads an instructions file, such as `AGENTS.md` or `CLAUDE.md`.
+- **Example scripts** work with any agent that can run a command.
+- **Skills** use the open [Agent Skills](https://agentskills.io/home) format, which several tools can read.
+- **Hooks and the plugin install** are packaged and tested for Claude Code only. Codex, Cursor, and Gemini CLI have hooks too, but each describes an action in its own way, so expect to adapt the script, and test it before you trust it.
 
 ## Entries
 
 | Entry | Problem it solves | Layers |
 |---|---|---|
-| [Secrets without seeing them](entries/secrets-without-seeing/) | Use API keys, tokens and passwords without Claude ever reading or printing them | Rule, Recipe, Guardrail |
+| [Secrets without seeing them](entries/secrets-without-seeing/) | Use API keys, tokens and passwords without the agent ever reading or printing them | Rule, Recipe, Guardrail |
 
 ## Install
 
-**Just the rule:** copy the fenced block from an entry's `RULE.md` into your `CLAUDE.md`.
+**Just the rule:** copy the fenced block from an entry's `RULE.md` into your `AGENTS.md`, `CLAUDE.md`, or your tool's own instructions file.
 
 **Rule plus skill plus hooks (Claude Code):** add this repo as a plugin marketplace, then install the entries you want.
 
