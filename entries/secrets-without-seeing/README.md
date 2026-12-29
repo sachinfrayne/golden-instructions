@@ -57,9 +57,11 @@ The default URL uses the reserved `.invalid` domain, so it never resolves and no
 
 Be clear about what this protects against.
 
-- **It stops accidents.** A curious `cat .env`, a debug print, a value in a log, a copy-pasted command with the token in it. That covers almost every real leak.
+- **It stops accidents.** A curious `cat .env`, a debug print, a value in a log, a copy-pasted command with the token in it. Those are the leaks that happen in normal work.
 - **It does not stop a determined or prompt-injected agent with a shell.** `python -c "print(open('.e'+'nv').read())"` gets past the hook. So does editing the runner script to add an `echo`. Hooks match text; they can't understand intent.
 - **For stronger protection, keep secrets out of the workspace.** Use the OS keychain or a secret manager (`op run`, `security`, `secret-tool`), scope tokens to the least they need, and prefer short-lived ones. Run Claude Code with its sandbox on, so a command can't reach files outside the project.
+- **Recursive searches are blocked unless they skip `.env`.** `grep -r KEY .` prints the matching line from `.env`. The hook asks for `grep -r --exclude='.env*' KEY .` instead, even if the folder has no `.env`. An `--include='*.py'` that can't match `.env` is fine too, and so is plain `rg`, which skips hidden files.
+- **Other indirect reads still get through,** such as `find . -type f | xargs grep KEY`, `printenv`, or a search inside `bash -c "..."`. There, only the rule applies.
 - The hook also blocks `.envrc` (direnv files often hold secrets) and globs like `.e*`. It allows `.env.example`, `.env.sample`, `.env.template` and `.env.dist`.
 - It needs `jq`. Without it, the hook warns and lets the call through rather than breaking every tool.
 

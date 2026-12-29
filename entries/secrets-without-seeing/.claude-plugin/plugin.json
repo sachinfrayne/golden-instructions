@@ -1,6 +1,6 @@
 {
   "name": "secrets-without-seeing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Let Claude use API keys, tokens and passwords without reading or printing them. A skill with runner patterns plus a hook that blocks direct reads of .env files.",
   "author": {
     "name": "sachinfrayne"

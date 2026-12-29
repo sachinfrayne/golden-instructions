@@ -18,7 +18,8 @@ passing through your output. What you see is key names and results, never values
 
    Never `cat`, `grep KEY`, `source`, or open the file with the Read tool. A
    hook in this plugin blocks those; that is the expected behavior, not an
-   obstacle to work around.
+   obstacle to work around. It also blocks recursive searches that would read
+   `.env`: use `grep -r --exclude='.env*'`, or plain `rg`.
 
 2. **Write or reuse a runner script** that loads only the keys it needs and
    hands them to the consumer. Patterns, in `examples/` at the plugin root:
