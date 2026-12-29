@@ -8,7 +8,7 @@
     {
       "name": "secrets-without-seeing",
       "description": "Let Claude use API keys, tokens and passwords without reading or printing them.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./entries/secrets-without-seeing",
       "category": "security"
     }
